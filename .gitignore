@@ -1,0 +1,28 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables (secrets)
+.env
+
+# Cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Vector index (recreated dynamically using ingest script)
+index/
+
+# IDE & system files
+.vscode/
+.idea/
+.gemini/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

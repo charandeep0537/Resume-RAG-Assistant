@@ -1,0 +1,28 @@
+CharanDeep Danthika
+Phone: +91 78938 98511
+Email: charandeep0537@gmail.com
+
+SUMMARY
+Computer Science undergraduate with hands-on project experience across Python, SQL, full-stack web development, and Generative AI. Comfortable building end-to-end systems from ML models to responsive web apps, with growing experience in RAG and LLM-integrated applications.
+
+EDUCATION
+- B.Tech, Computer Science, Rajeev Gandhi Memorial College of Engineering & Technology, Nandyal
+  CGPA: 8.02 | Sep 2023 – Apr 2027
+- Intermediate (MPC), Resonance Junior College
+  Percentage: 94.1 | Aug 2021 – Mar 2023
+
+CERTIFICATIONS
+- OCI 2025 Certified Generative AI Professional
+- OCI 2025 Certified AI Foundations Associate
+- Supervised Machine Learning (DeepLearning.AI & Stanford)
+- Microsoft Azure Data Fundamentals
+
+TECHNICAL SKILLS
+- Python, Pandas, NumPy, Scikit-learn, SQL
+- React.js, Node.js, HTML, CSS, JavaScript
+- MySQL, SQLite
+- Git, GitHub, VS Code, Jupyter Notebook
+- Machine Learning, LLMs, Prompt Engineering, REST APIs, DSA, OOP, DBMS
+
+LEADERSHIP
+- DSA Club: Organized workshops, mentored juniors, and coordinated coding competitions.

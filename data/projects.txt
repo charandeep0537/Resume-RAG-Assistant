@@ -1,0 +1,29 @@
+1. College Enquiry Chatbot
+- Chatbot for admissions, courses, and faculty queries.
+- SQL backend with dynamic responses.
+- Responsive web interface.
+- Reduced repetitive queries by ~60% with ~85% testing accuracy.
+
+2. Student Depression Data Analysis
+- Classification model for depression prediction.
+- Data cleaning, EDA, visualization.
+- Scikit-learn, Matplotlib, Seaborn.
+
+3. Spam Classification (NLP)
+- TF-IDF + Multinomial Naive Bayes.
+- Text preprocessing using regex and stopword removal.
+- Evaluated using accuracy, precision, recall, confusion matrix.
+
+4. Attendance Manager System
+- Role-based attendance management.
+- Automated percentage calculation and subject-wise reporting.
+- Scalable database design.
+
+5. Face Detection (Computer Vision)
+- OpenCV Haar Cascade based face detection.
+- Multi-face detection with bounding boxes.
+
+6. React Web Application
+- Responsive React application.
+- REST API integration and Hooks.
+- Performance optimization and mobile compatibility.
