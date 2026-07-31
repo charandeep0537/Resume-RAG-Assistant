@@ -1,28 +1,36 @@
 CharanDeep Danthika
-Phone: +91 78938 98511
-Email: charandeep0537@gmail.com
-
-SUMMARY
-Computer Science undergraduate with hands-on project experience across Python, SQL, full-stack web development, and Generative AI. Comfortable building end-to-end systems from ML models to responsive web apps, with growing experience in RAG and LLM-integrated applications.
-
-EDUCATION
-- B.Tech, Computer Science, Rajeev Gandhi Memorial College of Engineering & Technology, Nandyal
-  CGPA: 8.02 | Sep 2023 – Apr 2027
-- Intermediate (MPC), Resonance Junior College
-  Percentage: 94.1 | Aug 2021 – Mar 2023
-
-CERTIFICATIONS
-- OCI 2025 Certified Generative AI Professional
-- OCI 2025 Certified AI Foundations Associate
-- Supervised Machine Learning (DeepLearning.AI & Stanford)
-- Microsoft Azure Data Fundamentals
-
-TECHNICAL SKILLS
-- Python, Pandas, NumPy, Scikit-learn, SQL
-- React.js, Node.js, HTML, CSS, JavaScript
-- MySQL, SQLite
-- Git, GitHub, VS Code, Jupyter Notebook
-- Machine Learning, LLMs, Prompt Engineering, REST APIs, DSA, OOP, DBMS
-
-LEADERSHIP
-- DSA Club: Organized workshops, mentored juniors, and coordinated coding competitions.
++91 78938 98511
+charandeep0537@gmail.com
+linkedin.com/in/danthika-charan-deep
+github.com/charandeep0537
+leetcode.com/charandeep0537
+Professional Summary
+Computer Science undergraduate specializing in Generative AI and applied ML, with hands-on experience building RAG
+pipelines, LLM-powered applications, and full-stack systems in Python and SQL. Shipped and deployed a production
+RAG assistant using FAISS and the Gemini API. Certified in Generative AI (Oracle) and Azure Data Fundamentals
+(Microsoft).
+Education
+Rajeev Gandhi Memorial College of Engineering and Technology
+India
+Bachelor of Technology in Computer Science and Engineering
+2023 – 2027
+• CGPA: 8.02 / 10.0
+• Coursework: Data Structures & Algorithms, Object-Oriented Programming, DBMS, Machine Learning
+Technical Skills
+Languages & Data Tools: Python (Pandas, NumPy, Scikit-learn), SQL, JavaScript
+Generative AI & NLP: RAG pipeline development, Sentence-Transformers, FAISS (vector search), Prompt Engineering, LLM API
+integration (OpenAI, Gemini), Agentic tool-calling
+Machine Learning: Exploratory Data Analysis, Classification Models (XGBoost, CatBoost, Random Forest), Hyperparameter
+Tuning, Model Evaluation, Matplotlib/Seaborn
+Web & Backend: React.js, Node.js, FastAPI, REST API design & integration, HTML/CSS
+Cloud: AWS (EC2, S3, RDS, IAM, VPC)
+Databases: MySQL, SQLite
+Tools & Concepts: Git/GitHub, VS Code, Jupyter Notebook, OOP, DBMS
+Experience
+Virtual Internship – Cloud Computing
+Remote
+EduSkills Foundation (in association with AWS Academy)
+2024
+• Completed a structured internship on AWS services: provisioned and configured EC2 instances, S3 buckets, RDS databases, IAM
+roles, and VPC networking.
+• Gained hands-on experience with cloud architecture design, cost optimization, and secure, scalable deployment on AWS.

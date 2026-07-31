@@ -1,173 +1,117 @@
-# Resume RAG Assistant
+# Enterprise AI Resume RAG Assistant & Career Platform 🚀
 
-A small Retrieval-Augmented Generation (RAG) service that answers questions
-about my resume and projects, with an agentic layer that can decide when to
-search versus answer directly. Built to be small enough to fully understand
-and explain end-to-end, while touching the core pieces of a real AI-engineering
-stack: chunking, embeddings, vector search, LLM integration, tool-calling, and
-a deployed backend API.
+An enterprise-grade, production-ready AI platform capable of answering questions about a candidate's resume, projects, skills, certifications, experience, and education using **Hybrid Retrieval-Augmented Generation (RAG)**, **Reciprocal Rank Fusion (RRF)**, and **ReAct Tool-Calling Agents**.
 
-## Architecture
+---
 
-```
-                ┌─────────────┐
-   question --> │  FastAPI    │
-                │  /ask       │───┐
-                │  /agent     │   │
-                └─────────────┘   │
-                                  ▼
-                     ┌───────────────────────┐
-                     │  1. Embed query        │  sentence-transformers
-                     │     (all-MiniLM-L6-v2) │  (local, free, CPU)
-                     └───────────┬────────────┘
-                                 ▼
-                     ┌───────────────────────┐
-                     │  2. Vector search      │  FAISS (IndexFlatIP,
-                     │     top-k chunks       │  cosine similarity)
-                     └───────────┬────────────┘
-                                 ▼
-                     ┌───────────────────────┐
-                     │  3. Build grounded     │  inject retrieved chunks
-                     │     prompt             │  into the LLM prompt
-                     └───────────┬────────────┘
-                                 ▼
-                     ┌───────────────────────┐
-                     │  4. Generate answer    │  Gemini 2.0 Flash API
-                     └────────────────────────┘
+## 🌟 Core Feature Modules
 
-Offline, one-time step (app/ingest.py):
-  data/*.txt --> chunk (LangChain text splitter) --> embed --> FAISS index on disk
-```
+### 1. 💬 Grounded RAG Chat & Developer Mode
+- **Hybrid Retrieval**: BM25 keyword matching + Dense embeddings with RRF reranking and query caching.
+- **LaTeX Math & Mermaid Diagrams**: Native rendering of LaTeX math ($...$, $$...$$) and Mermaid flowcharts/architecture diagrams.
+- **Developer Debug Panel**: Toggle panel displaying retrieved candidate chunks, similarity scores, reranked RRF scores, system prompt, tokens, latency (ms), embedding model, vector store, and LLM provider.
+- **Session Controls**: Pin, Favorite, Archive, Duplicate, Search (`Ctrl+K`), Sort, and Voice Input.
 
-`/ask` runs steps 1-4 directly (classic RAG).
-`/agent` wraps the same retrieval step as a **tool** the model can choose to
-call (zero, one, or several times) before answering — a minimal version of
-the agentic pattern frameworks like LangGraph/CrewAI automate.
+### 2. 🎯 ATS Score Analyzer & Bullet Rewriter
+- Scores resume against any job description across 5 dimensions: Keyword Match, Skills Alignment, Experience Relevance, Formatting Quality, and Overall Score.
+- Identifies missing keywords and provides **Before vs After** bullet point rewrites and **Action Verb Upgrades**.
 
-## Why these choices
+### 3. 💼 Job Description Matcher (`/ats/matcher`)
+- Circular score visualization comparing resume vs target JD.
+- Matched vs Missing skills breakdown, recommendations, and an optimized 3-sentence summary generator.
 
-- **Embeddings run locally** (sentence-transformers) instead of via API — free,
-  fast enough for a small corpus, and removes embedding-cost/rate-limit
-  concerns entirely.
-- **FAISS** for the vector index — it's explicitly named in the target job
-  description, runs in-process with no external service to manage, and is
-  simple to inspect/debug.
-- **Gemini 2.0 Flash** for generation — generous free tier, fast, good enough
-  quality for this scale. Swapping to OpenAI only means changing `rag.py`'s
-  `generate_answer()`.
-- **No agent framework dependency** — the tool-calling loop in `agent.py` is
-  written by hand (~50 lines) so every step is traceable. This is the same
-  pattern LangChain/LangGraph implement; understanding it manually makes it
-  much easier to talk about *how* those frameworks work, not just that you
-  used one.
+### 4. ✍️ AI Resume Section Improver (`/resume/improve`)
+- Rewrites resume sections (Summary, Experience, Projects, Skills, Achievements) with action verbs and quantified metrics.
+- Displays ATS score before/after delta and change breakdown.
 
-## Project structure
+### 5. 🧑‍💼 AI Resume Coach (`/resume/coach`)
+- Generates style-adapted resume variations for specific target environments: **FAANG**, **Startup**, **Academic**, **Research**, and **Corporate**.
+
+### 6. 📈 Skill Gap Analysis & Roadmap (`/skill-gap`)
+- Compares resume against target roles (**AI Engineer**, **Backend**, **ML**, **Cloud**, **DevOps**).
+- Generates missing skills matrix, recommended open-source projects, certifications, and a 90-day phased learning roadmap.
+
+### 7. 🎤 Interactive AI Mock Interviewer (`/interview`)
+- 22 Company Presets (FAANG, Product, Service, Finance) and 17 Tech Roles.
+- Question-by-question flow with per-answer AI coaching, STAR evaluation, follow-up questions, and complete score report.
+
+---
+
+## 🏗️ System Architecture
 
 ```
-resume-rag-assistant/
-├── app/
-│   ├── ingest.py     # chunk + embed + build FAISS index
-│   ├── rag.py         # retrieval + prompt building + generation
-│   ├── agent.py        # tool-calling loop (agentic layer)
-│   └── main.py           # FastAPI app
-├── data/
-│   ├── resume.txt          # <- replace with your real resume text
-│   └── projects.txt         # <- replace with your real project write-ups
-├── index/                     # generated by ingest.py (not committed)
-├── requirements.txt
-├── Dockerfile
-└── .env.example
+                               ┌──────────────────────────┐
+                               │    Next.js 14 Frontend   │
+                               │ (App Router + Tailwind)  │
+                               └─────────────┬────────────┘
+                                             │ REST / SSE
+                                             ▼
+                               ┌──────────────────────────┐
+                               │    FastAPI Backend API   │
+                               │   (Async Python 3.11)    │
+                               └─────────────┬────────────┘
+                                             │
+             ┌───────────────────────────────┼───────────────────────────────┐
+             ▼                               ▼                               ▼
+  ┌────────────────────┐          ┌────────────────────┐          ┌────────────────────┐
+  │ SQLite / Postgres  │          │ ChromaDB / FAISS   │          │  LLM Adapter Router│
+  │ (SQLAlchemy 2.0 DB)│          │ (Vector Indices)   │          │(Groq/OpenAI/Gemini)│
+  └────────────────────┘          └────────────────────┘          └────────────────────┘
 ```
 
-## Setup (local)
+---
 
-1. **Replace the placeholder content** in `data/resume.txt` and
-   `data/projects.txt` with your actual resume text and project
-   descriptions (the more detail, the better the answers).
+## 🛠️ API Reference
 
-2. **Create a virtual environment and install dependencies:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+| Endpoint | Method | Description |
+|---|---|---|
+| `/api/v1/auth/login` | `POST` | User authentication (returns JWT) |
+| `/api/v1/documents/upload` | `POST` | Upload & index PDF/DOCX/TXT document with magic byte check |
+| `/api/v1/documents/search` | `GET` | Semantic full-text search across documents |
+| `/api/v1/chat/{session_id}/message` | `POST` | Stream RAG response with source citations (SSE) |
+| `/api/v1/ats/analyze` | `POST` | ATS score analysis and before/after bullet rewrites |
+| `/api/v1/resume/improve` | `POST` | AI-powered resume section improvement |
+| `/api/v1/resume/jd-match` | `POST` | Job description match analysis |
+| `/api/v1/resume/coach` | `POST` | Style-adapted resume variation (FAANG/Startup/Corporate) |
+| `/api/v1/skill-gap/analyze` | `POST` | Skill gap analysis & 90-day learning roadmap |
+| `/api/v1/interview/session` | `POST` | Start interactive mock interview session |
 
-3. **Get a free Gemini API key:** https://aistudio.google.com/apikey
-   ```bash
-   cp .env.example .env
-   # edit .env and paste your key
-   export $(cat .env | xargs)   # or use python-dotenv / your shell's method
-   ```
+---
 
-4. **Build the index:**
-   ```bash
-   python -m app.ingest
-   ```
-   This reads everything in `data/`, chunks it, embeds it, and saves a FAISS
-   index + chunk metadata into `index/`.
+## ⚡ Performance Features
+- **Query Caching**: LRU query cache for sub-2ms repeated hybrid RAG searches.
+- **Magic-Byte File Security**: Verifies PDF/DOCX header signatures to reject corrupt or fake uploads.
+- **Dynamic Frontend Bundling**: Dynamic imports for heavy rendering components (Mermaid, SyntaxHighlighter).
 
-5. **Run the API:**
-   ```bash
-   uvicorn app.main:app --reload
-   ```
-   Visit http://127.0.0.1:8000/docs for interactive Swagger docs.
+---
 
-6. **Test it:**
-   ```bash
-   curl -X POST http://127.0.0.1:8000/ask \
-     -H "Content-Type: application/json" \
-     -d '{"question": "What NLP projects has CharanDeep built?"}'
+## 🚀 Quick Start
 
-   curl -X POST http://127.0.0.1:8000/agent \
-     -H "Content-Type: application/json" \
-     -d '{"question": "Summarize the machine learning projects and give todays date."}'
-   ```
+### 1. Backend Setup
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate  # On Windows
+pip install -r requirements.txt
+python -m app.main
+```
+Backend runs at `http://localhost:8000` (Docs at `http://localhost:8000/api/docs`).
 
-   Or test the agent directly from the command line:
-   ```bash
-   python -m app.agent "What certifications does CharanDeep have?"
-   ```
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Frontend runs at `http://localhost:3000`.
 
-## Deploying (free tier)
+### 3. Run Unit Tests
+```bash
+cd backend
+.venv\Scripts\python.exe -m pytest tests/ -v
+```
 
-**Option A — Render:**
-1. Push this project to a public GitHub repo.
-2. Create a new **Web Service** on render.com, point it at the repo.
-3. Set the environment variable `GEMINI_API_KEY` in Render's dashboard.
-4. Build command: `pip install -r requirements.txt && python -m app.ingest`
-   Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+---
 
-**Option B — Hugging Face Spaces (Docker SDK):**
-1. Create a new Space, choose "Docker" as the SDK.
-2. Push this repo's contents to the Space.
-3. Add `GEMINI_API_KEY` as a Space secret.
-4. The included `Dockerfile` handles the rest.
-
-Either way, once deployed, add the live URL and GitHub link to your resume
-project entry.
-
-## Interview talking points (things to actually be ready to explain)
-
-- **Chunking:** why fixed-size chunks with overlap (500 chars, 80 overlap) —
-  overlap prevents losing context that straddles a chunk boundary.
-- **Why cosine similarity / normalized embeddings + `IndexFlatIP`** instead of
-  raw L2 distance — cosine is more robust to differences in text length.
-- **Retrieval failure modes:** what happens if `top_k` is too small (misses
-  relevant context) or too large (dilutes the prompt with irrelevant text,
-  costs more tokens).
-- **RAG vs the agent endpoint:** `/ask` always retrieves once, unconditionally.
-  `/agent` lets the model *decide* whether retrieval is even needed, and can
-  call the tool multiple times for multi-part questions — this is the
-  "multi-step reasoning" the job description mentions.
-- **What you'd change for production:** move FAISS to a managed vector DB
-  (Qdrant/Pinecone) for persistence and concurrent writes, add re-ranking,
-  add auth on the API, add logging/observability, and cache repeated queries.
-
-## Possible extensions (mention these as "next steps" if asked)
-
-- Add a re-ranking step (cross-encoder) after initial retrieval.
-- Swap FAISS for Qdrant or Chroma running as a separate service.
-- Add a second real data connector (e.g., parse a PDF or pull from a GitHub
-  repo's README files) to mirror the JD's "connectors for enterprise data
-  sources."
-- Add basic API-key auth to `/ask` and `/agent`.
+## 📄 License
+MIT License.

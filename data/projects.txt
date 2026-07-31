@@ -1,29 +1,19 @@
-1. College Enquiry Chatbot
-- Chatbot for admissions, courses, and faculty queries.
-- SQL backend with dynamic responses.
-- Responsive web interface.
-- Reduced repetitive queries by ~60% with ~85% testing accuracy.
-
-2. Student Depression Data Analysis
-- Classification model for depression prediction.
-- Data cleaning, EDA, visualization.
-- Scikit-learn, Matplotlib, Seaborn.
-
-3. Spam Classification (NLP)
-- TF-IDF + Multinomial Naive Bayes.
-- Text preprocessing using regex and stopword removal.
-- Evaluated using accuracy, precision, recall, confusion matrix.
-
-4. Attendance Manager System
-- Role-based attendance management.
-- Automated percentage calculation and subject-wise reporting.
-- Scalable database design.
-
-5. Face Detection (Computer Vision)
-- OpenCV Haar Cascade based face detection.
-- Multi-face detection with bounding boxes.
-
-6. React Web Application
-- Responsive React application.
-- REST API integration and Hooks.
-- Performance optimization and mobile compatibility.
+Resume RAG Assistant | Python, FastAPI, FAISS, Sentence-Transformers, Gemini API | GitHub
+• Built a Retrieval-Augmented Generation (RAG) system that answers natural-language queries about resume and project content
+using semantic search and LLM generation.
+• Chunked and embedded source documents locally with Sentence-Transformers; indexed embeddings in FAISS for fast, relevant
+retrieval.
+• Designed a FastAPI backend exposing RAG and agentic tool-calling endpoints, powered by the Gemini API.
+• Deployed the application to production as a live, publicly accessible API.
+College Enquiry Chatbot | Python, SQL, REST APIs, Web | GitHub
+• Built a chatbot to automate student queries on courses, admissions, and faculty information, reducing manual front-desk workload.
+• Integrated SQL-based query handling with backend logic to serve dynamic, real-time responses.
+• Built a responsive web interface for student interaction; reduced repetitive administrative queries by 60% with 85% response
+accuracy across internal testing.
+Student Depression Prediction | Python, Scikit-learn, XGBoost, CatBoost | GitHub
+• Built an end-to-end ML pipeline on a 27,900+ record student dataset to predict depression risk from academic, financial, and
+lifestyle factors.
+• Performed EDA and feature engineering across 18 features (academic pressure, sleep duration, financial stress, family history, etc.);
+trained and compared 7 classification models.
+• Tuned hyperparameters on ensemble models; best-performing Gradient Boosting model achieved 84.8% accuracy and 0.918
+ROC-AUC on held-out data.

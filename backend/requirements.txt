@@ -1,0 +1,74 @@
+# =============================================================================
+# Backend Dependencies — AI Resume RAG Assistant
+# =============================================================================
+
+# Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.12
+
+# Database
+sqlalchemy==2.0.41
+alembic==1.16.4
+aiosqlite==0.21.0
+asyncpg==0.30.0          # PostgreSQL async driver (prod)
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-dotenv==1.0.1
+httpx==0.28.1             # For OAuth HTTP calls
+
+# Validation
+pydantic==2.11.7
+pydantic-settings==2.10.1
+email-validator==2.2.0
+
+# PDF Processing
+pymupdf==1.26.3           # Fast PDF text extraction (fitz)
+python-docx==1.1.2
+pypdf==5.8.0
+
+# Embeddings + Vector Search
+sentence-transformers==3.1.1
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+
+# LangChain (text splitting only — we avoid the full framework for perf)
+langchain-text-splitters==0.3.0
+
+# LLM Providers
+groq==0.29.0
+openai==1.97.0
+google-generativeai==0.8.4
+ollama==0.4.7
+
+# Streaming
+sse-starlette==2.3.6
+
+# Caching
+redis==5.3.0
+hiredis==3.1.1
+
+# Background Tasks
+celery==5.5.3
+kombu==5.5.4
+
+# Rate Limiting
+slowapi==0.1.9
+
+# Utilities
+tenacity==9.1.4
+orjson==3.11.9
+python-slugify==8.0.4
+Pillow==11.3.0
+
+# Monitoring
+prometheus-fastapi-instrumentator==7.1.0
+
+# Testing
+pytest==8.4.1
+pytest-asyncio==1.0.0
+httpx==0.28.1
+factory-boy==3.3.3

@@ -1,27 +1,43 @@
-# Virtual environments
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.next/
+
+# Python & Virtual Environments
 venv/
 .venv/
+backend/.venv/
 env/
 ENV/
 
-# Environment variables (secrets)
+# Environment Variables & Secrets
 .env
+.env.local
+backend/.env
 
-# Cache files
+# Cache Files
 __pycache__/
+backend/**/__pycache__/
 *.pyc
 *.pyo
 *.pyd
 .pytest_cache/
 
-# Vector index (recreated dynamically using ingest script)
+# Databases & Vector Stores
+*.db
+*.sqlite3
+backend/data/
 index/
 
-# IDE & system files
+# IDE & System Files
 .vscode/
 .idea/
 .gemini/
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
